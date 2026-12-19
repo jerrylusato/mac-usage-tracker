@@ -89,6 +89,25 @@ release workflow changes carefully because that workflow can use signing credent
 Missing credentials fail the notarized release; there is no automatic ad-hoc fallback.
 You do not need full Xcode on your own Mac to trigger a GitHub-hosted release.
 
+## Installer layout
+
+After building the app, run `./scripts/package-dmg.sh` and `./scripts/verify-dmg.sh`
+on a Mac with Python 3.11+, venv and pip. The first run downloads the hash-pinned wheels
+in `scripts/dmg-requirements.txt` into a virtual environment under `.build/dmg-tools`.
+Both release workflows and the pull request check use these scripts. No Finder session
+or desktop automation is required to build the image.
+
+`Artwork/Installer.swift` draws the standard and Retina backgrounds in `.build/installer`.
+`scripts/installer.py` uses dmgbuild to combine them into a TIFF, apply the Usage volume
+icon and save the 600 × 380 Finder layout. Keep the arrow aligned with the icon centers.
+Set Finder presentation on the disk image only. Changing the signed app’s Finder
+attributes can break strict signature verification.
+
+Before releasing layout changes, open the DMG and check the instruction, icons and
+tagline. The read-only check verifies the volume icon, background alias, both resolutions,
+window bounds, icon positions, label size and Applications link. The Sparkle updater
+continues to use the signed DMG without requiring the user to drag the app.
+
 ## Release outputs and verification
 
 Both release modes rerun tests, build both architectures, and mount the packaged DMG
@@ -97,8 +116,7 @@ workflow verifies `Signature=adhoc` and publishes the warning in `RELEASE-NOTES.
 The notarized workflow signs with hardened runtime,
 notarizes the app and staples its ticket, checks Gatekeeper acceptance and the bundle
 version, packages a DMG, then signs/notarizes/staples the DMG. Notarization failures block
-publication. The final DMG is mounted read-only and its packaged app is verified again. The downloaded DMG contains Mac Usage.app and an Applications shortcut; drag the app
-into Applications. `scripts/package-dmg.sh` stages that layout before creating the DMG.
+publication. The final DMG is mounted read-only and its packaged app is verified again.
 Quit the running copy before replacing it. Usage history is stored outside the app bundle.
 
 Assets include `appcast.xml`, `mac-usage-<version>-universal.dmg`, `SHA256SUMS`, `release-manifest.json`.

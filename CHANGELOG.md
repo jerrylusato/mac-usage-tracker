@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 (build 6)
+
+- The Mac download now opens with a branded installer window. Drag Mac Usage from the left to Applications on the right.
+- If you update from inside Mac Usage, continue using the usual restart or quit options.
+
 ## 1.2.1 (build 5)
 
 - Choose System, Light or Dark in Settings → Appearance.
