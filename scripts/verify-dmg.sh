@@ -16,7 +16,13 @@ MOUNTED=1
 APP="$MOUNT_DIR/Mac Usage.app"
 test -d "$APP"
 test "$(readlink "$MOUNT_DIR/Applications")" = /Applications
-codesign --verify --strict "$APP"
+codesign --verify --deep --strict "$APP"
+lipo "$APP/Contents/Frameworks/Sparkle.framework/Sparkle" -verify_arch arm64
+lipo "$APP/Contents/Frameworks/Sparkle.framework/Sparkle" -verify_arch x86_64
+test "$(/usr/libexec/PlistBuddy -c 'Print :SURequireSignedFeed' "$APP/Contents/Info.plist")" = true
+if [ -n "${SPARKLE_PUBLIC_KEY:-}" ]; then
+  test "$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' "$APP/Contents/Info.plist")" = "$SPARKLE_PUBLIC_KEY"
+fi
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")" = "$VERSION"
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Contents/Info.plist")" = "$BUILD"
 lipo "$APP/Contents/MacOS/MacUsageTracker" -verify_arch arm64

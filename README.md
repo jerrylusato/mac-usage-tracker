@@ -1,6 +1,6 @@
 # Mac Usage
 
-A native, local-only macOS companion to [Phone Usage](https://github.com/jerrylusato/phone-usage-tracker).
+A native macOS companion to [Phone Usage](https://github.com/jerrylusato/phone-usage-tracker).
 Tracks active foreground application time, with a dashboard, Monday–Sunday charts, history,
 JSON export, manual monthly deletion, and daily/weekly notification summaries.
 
@@ -24,6 +24,19 @@ Quit the app before upgrading. The same macOS first-launch approval applies. If 
 already installed manually, move that app bundle aside first; your history is stored separately.
 
 
+## Software updates
+
+Install 1.1.0 manually once over older versions. From 1.1.0, a newer version adds **Update**
+to the toolbar and menu bar. Review the release notes and size before choosing **Update now**.
+You can cancel the download. Once staged, restart to update immediately, cancel the update,
+or quit later to finish installation. History stays in Application Support.
+
+Open **Settings → Software updates** to check manually, see the last successful check or
+turn off automatic checks. Checks run daily by default while the app is running. Only updates
+contact the network. Cloudflare serves the update feed and GitHub serves downloads. They may
+receive ordinary request headers and your IP address. No usage data is sent.
+Homebrew users can disable automatic checks and continue upgrading through the cask.
+
 ## Build and run
 
 Requires macOS 13+ and Swift 5.10 or newer. Building needs Xcode Command Line Tools;
@@ -38,7 +51,9 @@ open "dist/Mac Usage.app"
 Copy `dist/Mac Usage.app` to `/Applications` for regular use. Open **Mac Usage → Settings**
 to enable launch at login, allow notifications, and choose the idle timeout. Closing the
 dashboard keeps tracking running in the menu bar; **Quit Mac Usage** stops it.
-The build produces an ad-hoc signed app for local use, without Developer ID notarization.
+The build embeds a checksum-pinned Sparkle framework and produces an ad-hoc signed app for
+local use. Without `SPARKLE_PUBLIC_KEY`, the updater is disabled. See [release setup](RELEASING.md)
+for signing and testing with an isolated key.
 The build supports both Apple Silicon and Intel. Versions come from `version.json`.
 GitHub Actions tests and builds universal DMGs. Current public downloads use an ad-hoc
 signature; a separate Developer ID signing and notarization workflow is available for later.
@@ -63,7 +78,7 @@ without individual website tracking.
 
 The app records only app name, bundle identifier, session ID, and start/end timestamps.
 It does not inspect app contents, window titles, websites, clipboard, or keystrokes, and
-contains no networking or analytics code. No Accessibility or Screen Recording access is
+includes no analytics. Internet access is limited to software updates. No Accessibility or Screen Recording access is
 requested. macOS input idle counters are used without installing a keyboard event tap.
 
 History is stored in `~/Library/Application Support/MacUsageTracker/sessions.json`, written
