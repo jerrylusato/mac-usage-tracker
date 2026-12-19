@@ -32,7 +32,9 @@ alongside the icon. The installer check compares both bundled assets to the orig
 `Sources/MacUsageTracker/Brand.swift` uses forest (#074638), teal (#168267) and mint
 (#79E6C4) for controls and charts. The logo uses ivory (#FFFAF0), and window surfaces
 adapt to **Settings → Appearance**. **System** (the default) follows macOS. **Light**
-and **Dark** override it for the dashboard and Settings. Your choice is saved on this Mac.
+and **Dark** override it for the dashboard and Settings. Changes take effect in all open
+windows immediately. The app restores your choice at launch. Returning to **System** clears
+the app-wide override.
 
 ## Software updates
 

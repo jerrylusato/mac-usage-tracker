@@ -1,7 +1,9 @@
-## Mac Usage 1.2.0
+## Mac Usage 1.2.1
 
 Choose **System**, **Light** or **Dark** in **Settings → Appearance**. System follows
-macOS by default. Your selection applies to the dashboard and Settings and is saved on this Mac.
+macOS by default. This release fixes a delay applying changes to open windows. Both the
+dashboard and Settings switch immediately, including when you return to System.
+Your choice is saved on this Mac and restored at launch.
 
 Mac Usage tracks foreground application time locally, with daily and weekly reports, history, JSON export, and launch at login.
 

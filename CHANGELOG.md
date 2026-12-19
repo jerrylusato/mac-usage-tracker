@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 (build 5)
+
+- Choose System, Light or Dark in Settings → Appearance.
+- The dashboard and Settings now switch immediately, including when you return to System.
+- Your selection is restored when you reopen Mac Usage.
+
 ## 1.2.0 (build 4)
 
 - Choose System, Light or Dark in Settings → Appearance.

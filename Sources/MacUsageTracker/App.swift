@@ -6,27 +6,33 @@ import UsageCore
 private enum Appearance: String, CaseIterable {
   case system, light, dark
 
-  var colorScheme: ColorScheme? {
+  static let key = "appearance"
+
+  var windowAppearance: NSAppearance? {
     switch self {
     case .system: return nil
-    case .light: return .light
-    case .dark: return .dark
+    case .light: return NSAppearance(named: .aqua)
+    case .dark: return NSAppearance(named: .darkAqua)
     }
   }
 }
 
 @main
 struct MacUsageApp: App {
-  @AppStorage("appearance") private var appearance = Appearance.system
   @StateObject private var tracker = Tracker()
   @StateObject private var updates = Updates()
+
+  init() {
+    let saved = UserDefaults.standard.string(forKey: Appearance.key)
+    let mode = saved.flatMap(Appearance.init(rawValue:)) ?? .system
+    NSApplication.shared.appearance = mode.windowAppearance
+  }
 
   var body: some Scene {
     WindowGroup("Mac Usage", id: "dashboard") {
       Dashboard(tracker: tracker)
         .toolbar { UpdateButton(updates: updates) }
         .modifier(UsageAccent())
-        .preferredColorScheme(appearance.colorScheme)
         .frame(minWidth: 780, minHeight: 580)
     }
     .defaultSize(width: 920, height: 700)
@@ -40,9 +46,8 @@ struct MacUsageApp: App {
       }
     }
     Settings {
-      TrackerSettings(tracker: tracker, updates: updates, appearance: $appearance)
+      TrackerSettings(tracker: tracker, updates: updates)
         .modifier(UsageAccent())
-        .preferredColorScheme(appearance.colorScheme)
         .frame(width: 440).padding(24)
     }
   }
@@ -238,7 +243,7 @@ private struct AppIcon: View {
 private struct TrackerSettings: View {
   @ObservedObject var tracker: Tracker
   @ObservedObject var updates: Updates
-  @Binding var appearance: Appearance
+  @AppStorage(Appearance.key) private var appearance = Appearance.system
 
   var body: some View {
     Form {
@@ -248,6 +253,9 @@ private struct TrackerSettings: View {
         }
       }
       .pickerStyle(.segmented)
+      .onChange(of: appearance) { mode in
+        NSApp.appearance = mode.windowAppearance
+      }
       .help("System follows the light or dark appearance of macOS.")
       Divider()
       SoftwareUpdates(updates: updates)
