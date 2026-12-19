@@ -24,6 +24,15 @@ Quit the app before upgrading. The same macOS first-launch approval applies. If 
 already installed manually, move that app bundle aside first; your history is stored separately.
 
 
+## Visual identity
+
+The signed app includes the ten-size `Artwork/Usage.icns` icon and a monochrome
+`Artwork/UsageTemplate.svg` for the system menu bar. Keep the editable `Artwork/Usage.svg`
+alongside the icon. The installer check compares both bundled assets to the originals.
+`Sources/MacUsageTracker/Brand.swift` uses forest (#074638), teal (#168267) and mint
+(#79E6C4) for controls and charts. The logo uses ivory (#FFFAF0), and window surfaces
+follow macOS appearance.
+
 ## Software updates
 
 Install 1.1.0 manually once over older versions. From 1.1.0, a newer version adds **Update**

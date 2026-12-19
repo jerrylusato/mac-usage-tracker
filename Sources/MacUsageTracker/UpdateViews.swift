@@ -15,7 +15,7 @@ struct UpdateButton: View {
       } label: {
         Label(updates.label, systemImage: "arrow.up.circle.fill")
           .labelStyle(.titleAndIcon)
-          .foregroundStyle(Color.accentColor)
+          .foregroundStyle(.tint)
       }
       .popover(isPresented: $popover.open) {
         VStack(alignment: .leading, spacing: 12) {

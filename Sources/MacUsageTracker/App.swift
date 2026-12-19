@@ -13,13 +13,24 @@ struct MacUsageApp: App {
     WindowGroup("Mac Usage", id: "dashboard") {
       Dashboard(tracker: tracker)
         .toolbar { UpdateButton(updates: updates) }
+        .modifier(UsageAccent())
         .frame(minWidth: 780, minHeight: 580)
     }
     .defaultSize(width: 920, height: 700)
-    MenuBarExtra("Mac Usage", systemImage: "chart.bar.xaxis") {
+    MenuBarExtra {
       MenuContent(tracker: tracker, updates: updates)
+    } label: {
+      if let icon = Brand.menuIcon {
+        Image(nsImage: icon).accessibilityLabel("Mac Usage")
+      } else {
+        Label("Mac Usage", systemImage: "chart.bar.xaxis")
+      }
     }
-    Settings { TrackerSettings(tracker: tracker, updates: updates).frame(width: 440).padding(24) }
+    Settings {
+      TrackerSettings(tracker: tracker, updates: updates)
+        .modifier(UsageAccent())
+        .frame(width: 440).padding(24)
+    }
   }
 }
 
@@ -67,6 +78,9 @@ private final class DashboardState: ObservableObject {
 }
 
 private struct Dashboard: View {
+  @Environment(\.colorScheme) private var scheme
+  private var chartColor: Color { scheme == .dark ? Brand.mint : Brand.teal }
+
   @ObservedObject var tracker: Tracker
   @StateObject private var state = DashboardState()
 
@@ -131,7 +145,7 @@ private struct Dashboard: View {
         }
         Chart(days) { day in
           BarMark(x: .value("Day", day.date, unit: .day), y: .value("Hours", day.seconds / 3600))
-            .foregroundStyle(Color.accentColor.gradient)
+            .foregroundStyle(chartColor.gradient)
             .cornerRadius(4)
         }
         .chartXAxis {
@@ -154,7 +168,7 @@ private struct Dashboard: View {
             AppIcon(bundleID: app.bundleID)
             VStack(alignment: .leading, spacing: 5) {
               Text(app.name).font(.headline)
-              ProgressView(value: app.seconds, total: max(total, 1)).tint(.accentColor)
+              ProgressView(value: app.seconds, total: max(total, 1)).tint(chartColor)
             }
             Spacer(minLength: 24)
             VStack(alignment: .trailing, spacing: 5) {
