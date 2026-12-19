@@ -6,8 +6,18 @@ let package = Package(
   platforms: [.macOS(.v13)],
   products: [.executable(name: "MacUsageTracker", targets: ["MacUsageTracker"])],
   targets: [
+    .binaryTarget(
+      name: "Sparkle",
+      url:
+        "https://github.com/sparkle-project/Sparkle/releases/download/2.11.0/Sparkle-for-Swift-Package-Manager.zip",
+      checksum: "f5328479d1cc4474e22ee872b4bba05f1db736490aedf9edfa50cf07f98a6c15"
+    ),
     .target(name: "UsageCore"),
-    .executableTarget(name: "MacUsageTracker", dependencies: ["UsageCore"]),
+    .executableTarget(
+      name: "MacUsageTracker", dependencies: ["UsageCore", "Sparkle"],
+      linkerSettings: [
+        .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])
+      ]),
     .testTarget(name: "UsageCoreTests", dependencies: ["UsageCore"]),
   ]
 )

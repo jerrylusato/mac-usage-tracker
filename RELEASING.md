@@ -33,14 +33,44 @@ changelog before merging verified changes. Then tag the exact commit:
 
 ```sh
 python3 scripts/release.py --validate-only
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 Release tags must match the configured version. Do not move published tags or overwrite
 release assets. Rerun failed builds before publication on the same tag; a manually dispatched
 run must select a tag. Branch dispatches skip the release job. Published releases cannot
 be rerun to replace assets; fixes require a new version/build number.
+
+## Sparkle signing for both release modes
+
+Install the website Worker with the `/appcast.xml` route before publishing this release.
+Use the first changelog entry for plain text update notes, starting with a heading such as
+`## 1.1.0 (build 2)` matching version.json. Notes must contain 1–1024 characters.
+
+Once, on a trusted Mac, resolve the pinned dependency with `swift package resolve`.
+Run `.build/artifacts/*/Sparkle/bin/generate_keys --account mac-usage` to generate a
+dedicated Ed25519 key in the login Keychain. Configure the Mac repository with these values.
+
+- Repository variable `SPARKLE_PUBLIC_KEY` holds the printed base64 public key.
+- The `release` environment secret `SPARKLE_PRIVATE_KEY` holds the matching base64 private key.
+  Restrict the environment to tags matching `v*`. Use Sparkle’s
+  `generate_keys --account mac-usage -x <private-file>` in a secure temporary directory and
+  pass the file on stdin to `gh secret set SPARKLE_PRIVATE_KEY --env release`. Keep a protected backup and
+  remove the temporary export. Never put private material in the repository or logs.
+
+Keep this pair stable. The signed feed is bound to `com.jeremiah.macusage` and signature
+failures never expire. Losing the private key can require a manual reinstall. Both release
+jobs embed the public key and sign the final DMG after all Apple signing steps. The release
+script checks the DMG signature against the public key, creates and verifies a signed feed
+with embedded notes, and records the feed size and SHA-256 in the manifest. Missing or
+mismatched keys block publication. Sparkle signing is independent of Apple notarization.
+
+Run `./scripts/verify-updater.sh` to build and verify the universal installer and signed
+appcast with a disposable key. Never distribute the resulting test bundle or use this key
+for a release. For a release rehearsal, check a previous signed build against the new feed,
+verify dismissal and cancellation, then confirm restart preserves history and removes the
+button. Check that corrupt feeds and downloads fail safely.
 
 ## Apple signing prerequisites
 
@@ -71,21 +101,22 @@ publication. The final DMG is mounted read-only and its packaged app is verified
 into Applications. `scripts/package-dmg.sh` stages that layout before creating the DMG.
 Quit the running copy before replacing it. Usage history is stored outside the app bundle.
 
-Assets: `mac-usage-<version>-universal.dmg`, `SHA256SUMS`, `release-manifest.json`.
+Assets include `appcast.xml`, `mac-usage-<version>-universal.dmg`, `SHA256SUMS`, `release-manifest.json`.
 The manifest includes version/build, source commit, sizes, SHA-256 hashes, `signing`
 (`ad-hoc` or `developer-id`), and a boolean `notarized` status. GitHub
 creates a provenance attestation for the DMG. Verify a downloaded release with:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-gh attestation verify mac-usage-1.0.0-universal.dmg --repo jerrylusato/mac-usage-tracker
+gh attestation verify mac-usage-1.1.0-universal.dmg --repo jerrylusato/mac-usage-tracker
 ```
 
 For a Developer ID release only, also run `xcrun stapler validate` on the DMG.
 Checksums and provenance verify integrity and build origin, not malware safety or Apple approval.
 
 The website discovers published releases and labels their notarization status; it offers
-source builds while no valid release exists. Updates are manual downloads or Homebrew upgrades, without network access inside the tracker.
+source builds while no valid release exists. The Worker serves the signed feed unchanged. Starting with 1.1.0, users can update in the
+app. Older versions need one manual or Homebrew upgrade.
 
 ## Shared Homebrew tap
 

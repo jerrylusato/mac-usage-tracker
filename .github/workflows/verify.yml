@@ -15,10 +15,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: xcrun swift-format lint --strict --recursive Package.swift Sources Tests
       - run: swift test
-      - run: ./scripts/build-app.sh
-      - run: ./scripts/package-dmg.sh
-      - run: ./scripts/verify-dmg.sh
-      - run: python3 scripts/release.py --tag "v$(plutil -extract version raw -o - version.json)" --validate-only
+      - name: Verify universal installer and signed feed with a disposable key
+        run: ./scripts/verify-updater.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mac-usage-app-local-build

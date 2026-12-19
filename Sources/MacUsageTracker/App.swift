@@ -7,25 +7,34 @@ import UsageCore
 struct MacUsageApp: App {
   @StateObject private var tracker = Tracker()
 
+  @StateObject private var updates = Updates()
+
   var body: some Scene {
     WindowGroup("Mac Usage", id: "dashboard") {
       Dashboard(tracker: tracker)
+        .toolbar { UpdateButton(updates: updates) }
         .frame(minWidth: 780, minHeight: 580)
     }
     .defaultSize(width: 920, height: 700)
     MenuBarExtra("Mac Usage", systemImage: "chart.bar.xaxis") {
-      MenuContent(tracker: tracker)
+      MenuContent(tracker: tracker, updates: updates)
     }
-    Settings { TrackerSettings(tracker: tracker).frame(width: 420).padding(24) }
+    Settings { TrackerSettings(tracker: tracker, updates: updates).frame(width: 440).padding(24) }
   }
 }
 
 private struct MenuContent: View {
   @ObservedObject var tracker: Tracker
+  @ObservedObject var updates: Updates
   @Environment(\.openWindow) private var openWindow
 
   var body: some View {
     Text(tracker.status)
+    if let offer = updates.offer {
+      Menu("\(updates.label) · \(offer.version)") {
+        UpdateActions(updates: updates)
+      }
+    }
     Button("Open dashboard") {
       openWindow(id: "dashboard")
       NSApp.activate(ignoringOtherApps: true)
@@ -200,8 +209,11 @@ private struct AppIcon: View {
 
 private struct TrackerSettings: View {
   @ObservedObject var tracker: Tracker
+  @ObservedObject var updates: Updates
   var body: some View {
     Form {
+      SoftwareUpdates(updates: updates)
+      Divider()
       Toggle(
         "Launch at login",
         isOn: Binding(get: { tracker.loginEnabled }, set: tracker.setLoginEnabled))
