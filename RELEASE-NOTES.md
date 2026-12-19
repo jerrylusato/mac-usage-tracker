@@ -1,3 +1,9 @@
+## Mac Usage 1.1.1
+
+The new Usage icon appears in the Dock, Finder and menu bar. Charts and controls share
+the Phone Usage palette and adapt to light and dark mode. From 1.1.0, choose **Settings →
+Check for updates** to install this release in place.
+
 Mac Usage tracks foreground application time locally, with daily and weekly reports, history, JSON export, and launch at login.
 
 **Not notarized by Apple — manual approval required.** This universal download supports Apple Silicon and Intel on macOS 13+. It uses an ad-hoc signature, which does not identify the developer to Apple. Apple has not checked this release through its notarization service.

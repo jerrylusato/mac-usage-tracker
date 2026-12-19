@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (build 3)
+
+- A new Usage icon in the Dock, Finder and menu bar matches Phone Usage.
+- Charts and controls now share a green palette that adapts to light and dark mode.
+
 ## 1.1.0 (build 2)
 
 - Choose Update in the toolbar or menu bar, then restart or quit to finish installing.

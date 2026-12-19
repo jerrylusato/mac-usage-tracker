@@ -17,6 +17,9 @@ APP="$MOUNT_DIR/Mac Usage.app"
 test -d "$APP"
 test "$(readlink "$MOUNT_DIR/Applications")" = /Applications
 codesign --verify --deep --strict "$APP"
+test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconFile' "$APP/Contents/Info.plist")" = Usage.icns
+cmp Artwork/Usage.icns "$APP/Contents/Resources/Usage.icns"
+cmp Artwork/UsageTemplate.svg "$APP/Contents/Resources/UsageTemplate.svg"
 lipo "$APP/Contents/Frameworks/Sparkle.framework/Sparkle" -verify_arch arm64
 lipo "$APP/Contents/Frameworks/Sparkle.framework/Sparkle" -verify_arch x86_64
 test "$(/usr/libexec/PlistBuddy -c 'Print :SURequireSignedFeed' "$APP/Contents/Info.plist")" = true

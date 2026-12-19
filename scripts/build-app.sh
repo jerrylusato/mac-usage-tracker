@@ -20,6 +20,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resourc
 SPARKLE=$(dirname "$(find .build/artifacts -path '*/Sparkle/Sparkle.xcframework' -print -quit)")
 FRAMEWORK="$APP/Contents/Frameworks/Sparkle.framework"
 ditto "$SPARKLE/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework" "$FRAMEWORK"
+cp Artwork/Usage.icns Artwork/UsageTemplate.svg "$APP/Contents/Resources/"
 cp "$SPARKLE/LICENSE" "$APP/Contents/Resources/Sparkle-LICENSE.txt"
 cp "$BIN_DIR/MacUsageTracker" "$APP/Contents/MacOS/MacUsageTracker"
 cat > "$APP/Contents/Info.plist" <<PLIST
@@ -28,6 +29,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.jeremiah.macusage</string>
 <key>CFBundleName</key><string>Mac Usage</string>
+<key>CFBundleIconFile</key><string>Usage.icns</string>
 <key>CFBundleDisplayName</key><string>Mac Usage</string>
 <key>CFBundleExecutable</key><string>MacUsageTracker</string>
 <key>CFBundlePackageType</key><string>APPL</string>
