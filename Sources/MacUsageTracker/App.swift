@@ -3,10 +3,22 @@ import Charts
 import SwiftUI
 import UsageCore
 
+private enum Appearance: String, CaseIterable {
+  case system, light, dark
+
+  var colorScheme: ColorScheme? {
+    switch self {
+    case .system: return nil
+    case .light: return .light
+    case .dark: return .dark
+    }
+  }
+}
+
 @main
 struct MacUsageApp: App {
+  @AppStorage("appearance") private var appearance = Appearance.system
   @StateObject private var tracker = Tracker()
-
   @StateObject private var updates = Updates()
 
   var body: some Scene {
@@ -14,6 +26,7 @@ struct MacUsageApp: App {
       Dashboard(tracker: tracker)
         .toolbar { UpdateButton(updates: updates) }
         .modifier(UsageAccent())
+        .preferredColorScheme(appearance.colorScheme)
         .frame(minWidth: 780, minHeight: 580)
     }
     .defaultSize(width: 920, height: 700)
@@ -27,8 +40,9 @@ struct MacUsageApp: App {
       }
     }
     Settings {
-      TrackerSettings(tracker: tracker, updates: updates)
+      TrackerSettings(tracker: tracker, updates: updates, appearance: $appearance)
         .modifier(UsageAccent())
+        .preferredColorScheme(appearance.colorScheme)
         .frame(width: 440).padding(24)
     }
   }
@@ -224,8 +238,18 @@ private struct AppIcon: View {
 private struct TrackerSettings: View {
   @ObservedObject var tracker: Tracker
   @ObservedObject var updates: Updates
+  @Binding var appearance: Appearance
+
   var body: some View {
     Form {
+      Picker("Appearance", selection: $appearance) {
+        ForEach(Appearance.allCases, id: \.self) { mode in
+          Text(mode.rawValue.capitalized).tag(mode)
+        }
+      }
+      .pickerStyle(.segmented)
+      .help("System follows the light or dark appearance of macOS.")
+      Divider()
       SoftwareUpdates(updates: updates)
       Divider()
       Toggle(

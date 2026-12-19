@@ -1,8 +1,7 @@
-## Mac Usage 1.1.1
+## Mac Usage 1.2.0
 
-The new Usage icon appears in the Dock, Finder and menu bar. Charts and controls share
-the Phone Usage palette and adapt to light and dark mode. From 1.1.0, choose **Settings →
-Check for updates** to install this release in place.
+Choose **System**, **Light** or **Dark** in **Settings → Appearance**. System follows
+macOS by default. Your selection applies to the dashboard and Settings and is saved on this Mac.
 
 Mac Usage tracks foreground application time locally, with daily and weekly reports, history, JSON export, and launch at login.
 
