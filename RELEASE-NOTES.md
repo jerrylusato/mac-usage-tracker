@@ -1,9 +1,8 @@
-## Mac Usage 1.2.1
+## Mac Usage 1.2.2
 
-Choose **System**, **Light** or **Dark** in **Settings → Appearance**. System follows
-macOS by default. This release fixes a delay applying changes to open windows. Both the
-dashboard and Settings switch immediately, including when you return to System.
-Your choice is saved on this Mac and restored at launch.
+The new installer window shows where to drag Mac Usage. Open the disk image and
+drag the app on the left to Applications on the right. If you are updating from
+inside Mac Usage, restart or quit as usual. No manual copying is needed.
 
 Mac Usage tracks foreground application time locally, with daily and weekly reports, history, JSON export, and launch at login.
 

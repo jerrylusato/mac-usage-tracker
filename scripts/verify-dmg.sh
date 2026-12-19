@@ -16,6 +16,8 @@ MOUNTED=1
 APP="$MOUNT_DIR/Mac Usage.app"
 test -d "$APP"
 test "$(readlink "$MOUNT_DIR/Applications")" = /Applications
+cmp Artwork/Usage.icns "$MOUNT_DIR/.VolumeIcon.icns"
+./scripts/installer.sh verify "$MOUNT_DIR"
 codesign --verify --deep --strict "$APP"
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconFile' "$APP/Contents/Info.plist")" = Usage.icns
 cmp Artwork/Usage.icns "$APP/Contents/Resources/Usage.icns"
