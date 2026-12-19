@@ -31,7 +31,8 @@ The signed app includes the ten-size `Artwork/Usage.icns` icon and a monochrome
 alongside the icon. The installer check compares both bundled assets to the originals.
 `Sources/MacUsageTracker/Brand.swift` uses forest (#074638), teal (#168267) and mint
 (#79E6C4) for controls and charts. The logo uses ivory (#FFFAF0), and window surfaces
-follow macOS appearance.
+adapt to **Settings → Appearance**. **System** (the default) follows macOS. **Light**
+and **Dark** override it for the dashboard and Settings. Your choice is saved on this Mac.
 
 ## Software updates
 

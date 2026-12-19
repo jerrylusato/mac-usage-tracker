@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (build 4)
+
+- Choose System, Light or Dark in Settings → Appearance.
+- System follows macOS by default. The dashboard and Settings remember your choice across launches.
+
 ## 1.1.1 (build 3)
 
 - A new Usage icon in the Dock, Finder and menu bar matches Phone Usage.
