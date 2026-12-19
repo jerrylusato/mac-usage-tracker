@@ -8,7 +8,8 @@ from dmgbuild import build_dmg
 from ds_store import DSStore
 from mac_alias import Alias
 
-WINDOW = ((180, 140), (600, 380))
+# Finder stores a fixed origin. Center the window on a 1512 × 982 point desktop.
+WINDOW = ((456, 301), (600, 380))
 ICONS = {"Mac Usage.app": (154, 168), "Applications": (446, 168)}
 ICON_SIZE = 112
 LABEL_SIZE = 14

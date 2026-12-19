@@ -99,7 +99,9 @@ or desktop automation is required to build the image.
 
 `Artwork/Installer.swift` draws the standard and Retina backgrounds in `.build/installer`.
 `scripts/installer.py` uses dmgbuild to combine them into a TIFF, apply the Usage volume
-icon and save the 600 × 380 Finder layout. Keep the arrow aligned with the icon centers.
+icon and save the 600 × 380 Finder layout. Finder stores a fixed position in the image.
+The window starts at (456, 301), centered on a 1512 × 982 point desktop. Its position
+can vary relative to other screen sizes. Keep the arrow aligned with the icon centers.
 Set Finder presentation on the disk image only. Changing the signed app’s Finder
 attributes can break strict signature verification.
 

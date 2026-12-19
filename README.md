@@ -8,8 +8,9 @@ JSON export, manual monthly deletion, and daily/weekly notification summaries.
 
 Get the universal Mac download at [usage.jerrylusato.com](https://usage.jerrylusato.com).
 **Not notarized by Apple — manual approval required.** Open the DMG, drag **Mac Usage**
-on the left to **Applications** on the right, then open the app from Applications. For an unidentified-developer block, use
-**System Settings → Privacy & Security → Open Anyway** if you trust the download.
+on the left to **Applications** on the right, then open the app from Applications.
+If Apple cannot verify the app, follow the [first-open instructions](https://usage.jerrylusato.com/#mac-first-open)
+only if you trust the download.
 See [installation and verification details](RELEASING.md#installing-the-public-download).
 
 Alternatively, install with the shared [Homebrew tap](https://github.com/jerrylusato/homebrew-tap):
@@ -116,7 +117,7 @@ idle timeout, and report preferences live in macOS UserDefaults. Launch at login
 - `Sources/MacUsageTracker`: SwiftUI dashboard, menu bar, collection, storage, and reports.
 - `Tests/UsageCoreTests`: idle, gap, app-switch, and calendar-boundary regression tests.
 - `scripts/build-app.sh`: universal release build, app bundle, and local signing.
-- `scripts/package-dmg.sh` and `Artwork/Installer.swift`: branded Finder window with a
+- `scripts/package-dmg.sh` and `Artwork/Installer.swift`: 600 × 380 Finder window with a
   Retina background, app icon and Applications shortcut. [Packaging](RELEASING.md#installer-layout)
   requires Python 3.11+ with venv and pip.
 - `scripts/verify-dmg.sh`: mount read-only and verify layout, version, signature, and architectures.
